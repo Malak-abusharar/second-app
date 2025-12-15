@@ -1,16 +1,17 @@
 import "./App.css";
+import { useState } from "react";
 function App() {
-  let feild  = "React.js"
-  const changeFeild = () => {
-    console.log("hiiiiiiiiiiiiiiiii")
-    feild  = "Angular"
-  }
-  
+  const [feild, setFeild] = useState("React");
+  const [level, setLevel] = useState("senior");
   return (
     <>
       <h1>My feild is {feild}</h1>
-    <button onClick={changeFeild}>Change Feild</button>
-    </>
+    <button onClick={() => setFeild("Angular")}>Change Feild</button>
+  <br/>
+  <br/>
+  <h1>I am a {level}</h1>
+  <button onClick={() => {setLevel("junior")}}>Change Level</button>
+  </>
   );
 }
 
