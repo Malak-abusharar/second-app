@@ -7,6 +7,12 @@ const reducer = (state, action) => {
   switch (action.type) {
     case "CHANGE_FEILD":
       return { ...state, feild: action.newValue };
+    case "CHANGE_LEVEL":
+      return { ...state, level: action.newValue };
+    case "CHANGE_COUNT":
+      return { ...state, Count: action.newValue };
+      case "CHANGE_THEME":
+      return { ...state, theme: action.newValue };
     default:
       return state;
   }
@@ -14,7 +20,7 @@ const reducer = (state, action) => {
 function App() {
   const [Data, dispatch] = useReducer(reducer, initialData);
   return (
-    <div className={`App`}>
+    <div className={`App ${Data.theme}`}>
       <h1>My feild is {Data.feild}</h1>
       <button onClick={() => {
         dispatch({ type: "CHANGE_FEILD", newValue: "Angular" });
@@ -23,20 +29,33 @@ function App() {
       <br />
       <br />
       <h1>I am a {Data.level}</h1>
-      <button>Change Level</button>
+      <button onClick={() => {
+        dispatch({ type: "CHANGE_LEVEL", newValue: "Junior" });
+      }
+      }>Change Level</button>
       <br />
       <br />
-      <button>Counter {Data.Count}</button>
+      <button onClick={() => {
+        dispatch({ type: "CHANGE_COUNT", newValue: Data.Count+1 });
+      }
+      }>Counter {Data.Count}</button>
       <br />
       <br />
       <div>
-        <button style={{ marginRight: "20px" }}>Dark</button>
-        <button style={{ marginRight: "20px" }}>Light</button>
-        <button>Pink</button>
+        <button onClick={() => {
+        dispatch({ type: "CHANGE_THEME", newValue: "dark" });}}
+        style={{ marginRight: "20px" }}>Dark</button>
+        <button onClick={() => {
+        dispatch({ type: "CHANGE_THEME", newValue: "light" });}}
+        style={{ marginRight: "20px" }}>Light</button>
+        <button onClick={() => {
+        dispatch({ type: "CHANGE_THEME", newValue: "pink" });}}
+        >Pink</button>
       </div>
       <div>
-        <button style={{ marginTop: "30px" }}>
-          <FaMoon /> <FaRegSun />
+        <button onClick={() => {
+        dispatch({ type: "CHANGE_THEME", newValue: Data.theme === "light" ? "dark" : "light"});}}style={{ marginTop: "30px" }}>
+        {Data.theme === "light" ? <FaRegSun /> : <FaMoon />} 
         </button>
       </div>
     </div>
