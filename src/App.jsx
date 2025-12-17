@@ -2,6 +2,7 @@ import "./App.css";
 import "./theme.css";
 import { FaRegSun, FaMoon } from "react-icons/fa6";
 import { useReducer } from 'react';
+import { Link } from "react-router-dom";
 const initialData = {feild:"React.js", level:"Senior", Count:0, theme:"light"}
 const reducer = (state, action) => {
   switch (action.type) {
@@ -54,10 +55,12 @@ function App() {
       </div>
       <div>
         <button onClick={() => {
-        dispatch({ type: "CHANGE_THEME", newValue: Data.theme === "light" ? "dark" : "light"});}}style={{ marginTop: "30px" }}>
+        dispatch({ type: "CHANGE_THEME", newValue: Data.theme === "light" ? "dark" : "light"});}}
+        style={{ marginTop: "30px" }}>
         {Data.theme === "light" ? <FaRegSun /> : <FaMoon />} 
         </button>
       </div>
+      <button style={{ marginTop: "30px" }}><Link to="/Home">Go to Home</Link></button>
     </div>
   );
 }
