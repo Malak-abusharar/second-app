@@ -7,6 +7,7 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
+import {DataProvider} from "./context/Data.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -20,6 +21,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <DataProvider>
 <RouterProvider router={router} />
+</DataProvider>
   </StrictMode>,
 )
